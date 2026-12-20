@@ -1,0 +1,58 @@
+name: Air Web Build
+
+on:
+  push:
+    branches:
+      - air-theme
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: air-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Assemble web artifact
+        run: |
+          mkdir -p dist-artifact
+          cp -r dist/* dist-artifact/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polaris-air-web
+          path: dist-artifact
+          retention-days: 14
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/air-theme'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-artifact
+
+  deploy:
+    if: github.ref == 'refs/heads/air-theme'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
