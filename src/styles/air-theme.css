@@ -1,0 +1,152 @@
+/* ═══ Polaris · AIR（极淡 · 胶囊）令牌覆盖层 ═══
+   只覆盖视觉变量：颜色 / 圆角 / 字号 / 行距 / 阴影 / 动效 / 气泡 / 输入框
+   不改布局与业务逻辑。
+   底 #FBFBFB · 卡片 #FFFFFF · 主色 #111111 · 正文 #222222 · 辅助 #A1A1A1 · 边框 #EAEAEA
+   圆角 6 / 10 / 12 / 胶囊 999 · 字号 15 / 15.5 / 12 · 行距 1.5 / 1.75 / 1.95
+   间距 8 / 12 / 16 / 24 · 阴影 none · 动效 160ms cubic-bezier(.22,.61,.36,1) */
+
+:root {
+  /* ── 颜色 ── */
+  --bg: #FBFBFB;
+  --warm-bg: #FBFBFB;
+  --chat-bg: #FBFBFB;
+  --cool-bg: #FBFBFB;
+  --warm-surface: rgba(255, 255, 255, 0.86);
+  --warm-surface-solid: #FFFFFF;
+  --warm-surface-deep: #F4F4F4;
+  --warm-border: #EAEAEA;
+  --warm-border-hover: #CFCFCF;
+  --warm-text: #222222;
+  --warm-text-soft: #5A5A5A;
+  --warm-text-muted: #A1A1A1;
+  --warm-accent: #111111;
+  --warm-accent-soft: rgba(17, 17, 17, 0.06);
+  --warm-accent-glow: rgba(17, 17, 17, 0.08);
+  --cool-surface: rgba(255, 255, 255, 0.86);
+  --cool-surface-solid: #FFFFFF;
+  --cool-surface-deep: #F4F4F4;
+  --cool-border: #EAEAEA;
+  --cool-border-hover: #CFCFCF;
+  --cool-text: #222222;
+  --cool-text-soft: #5A5A5A;
+  --cool-text-muted: #A1A1A1;
+  --cool-accent: #111111;
+  --cool-accent-soft: rgba(17, 17, 17, 0.06);
+  --cool-accent-glow: rgba(17, 17, 17, 0.08);
+  --surface: #FFFFFF;
+  --surface-solid: #FFFFFF;
+  --surface-deep: #F4F4F4;
+  --border: #EAEAEA;
+  --border-hover: #CFCFCF;
+  --text: #222222;
+  --text-soft: #5A5A5A;
+  --text-muted: #A1A1A1;
+  --accent: #111111;
+  --accent-soft: rgba(17, 17, 17, 0.06);
+  --accent-glow: rgba(17, 17, 17, 0.08);
+  --card-bg: #FFFFFF;
+  --shadow: none;
+  --shadow-hover: none;
+  --shadow-bubble: none;
+  --shadow-panel: none;
+
+  /* ── 圆角 ── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-pill: 999px;
+  --radius-panel: 12px;
+
+  /* ── 字号层级 ── */
+  --type-brand: 18px;
+  --type-panel-title: 20px;
+  --type-body: 15.5px;
+  --type-card-title: 15px;
+  --type-label: 12px;
+  --type-small: 12px;
+  --type-caption: 11px;
+  --type-micro: 10px;
+  --type-tag: 10px;
+  --type-tiny: 9px;
+  --type-code: 10px;
+
+  /* ── 动效 ── */
+  --duration-instant: 0.12s;
+  --duration-fast: 0.16s;
+  --duration-normal: 0.16s;
+  --duration-slow: 0.28s;
+  --duration-world: 0.12s;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* ── 聊天气泡：用户纯黑，助手白底细框 ── */
+  --bubble-user: #111111;
+  --bubble-ai: #FFFFFF;
+  --chat-bubble-user-fill: #111111;
+  --chat-bubble-user-border: 1px solid #111111;
+  --chat-bubble-user-shadow: none;
+  --chat-bubble-user-radius: 12px 12px 6px 12px;
+  --chat-bubble-assistant-fill: #FFFFFF;
+  --chat-bubble-assistant-border: 1px solid #EAEAEA;
+  --chat-bubble-assistant-radius: 12px 12px 12px 6px;
+  --chat-bubble-assistant-padding: 10px 16px;
+  --chat-bubble-assistant-shadow: none;
+  --chat-bubble-assistant-backdrop: none;
+
+  /* ── 系统提示条 ── */
+  --chat-system-note-fill: #FFFFFF;
+  --chat-system-note-fill-hover: #FBFAF9;
+  --chat-system-note-border: 1px solid #EAEAEA;
+  --chat-system-note-border-hover: 1px solid #CFCFCF;
+  --chat-system-note-shadow: none;
+  --chat-system-note-shadow-hover: none;
+  --chat-system-note-backdrop: none;
+
+  /* ── 输入框：底部细线 ── */
+  --chat-composer-fill: transparent;
+  --chat-composer-fill-focus: transparent;
+  --chat-composer-border: 1px solid #EAEAEA;
+  --chat-composer-border-focus: 1px solid #111111;
+  --chat-composer-shadow: none;
+  --chat-composer-shadow-soft: none;
+  --chat-composer-shadow-focus: none;
+  --chat-composer-backdrop: none;
+  --chat-preview-strip-fill: transparent;
+  --chat-preview-strip-border: 1px solid #EAEAEA;
+  --chat-preview-strip-shadow: none;
+  --chat-preview-strip-backdrop: none;
+  --chat-send-active-fill: #111111;
+  --chat-send-active-text: #FFFFFF;
+
+  /* ── 控件 / 面板 ── */
+  --control-surface: #FFFFFF;
+  --control-surface-focus: #FFFFFF;
+  --control-surface-solid: #FFFFFF;
+  --control-border-color: #EAEAEA;
+  --control-border: 1px solid #EAEAEA;
+  --control-border-focus-color: #111111;
+  --control-border-focus: 1px solid #111111;
+  --control-placeholder: #A1A1A1;
+  --control-shadow: none;
+  --control-focus-shadow: none;
+  --sheet-surface-radius: 12px 12px 0 0;
+  --sheet-surface-fill: #FFFFFF;
+  --sheet-surface-border: 1px solid #EAEAEA;
+  --sheet-surface-shadow: none;
+  --sheet-surface-backdrop: none;
+  --theme-studio-stage-radius: 12px;
+  --code-workshop-sheet-radius: 12px;
+}
+
+/* 浅色外壳：去掉原渐变与厚阴影，统一成 AIR 的纯白底 */
+html[data-polaris-appearance='light'] body,
+html:not([data-polaris-appearance='dark']) body {
+  background: #FBFBFB;
+}
+html[data-polaris-world='chat'] body,
+html[data-polaris-world='collection'] body {
+  background: #FBFBFB;
+}
